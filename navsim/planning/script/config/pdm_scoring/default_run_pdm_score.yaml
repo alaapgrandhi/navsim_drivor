@@ -15,6 +15,15 @@ defaults:
   - _self_
   - override train_test_split: navtest
 
+# Stubs for agent config resolution when using agents that reference trainer/dataloader (e.g. drivoR).
+# Not used during scoring; only needed so OmegaConf can resolve interpolations like ${trainer.params.max_epochs}.
+trainer:
+  params:
+    max_epochs: 1
+dataloader:
+  params:
+    batch_size: 32
+
 simulator:
   _target_: navsim.planning.simulation.planner.pdm_planner.simulation.pdm_simulator.PDMSimulator
   _convert_: 'all'

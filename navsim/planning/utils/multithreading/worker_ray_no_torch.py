@@ -152,7 +152,7 @@ class RayDistributedNoTorch(WorkerPool):
         del verbose
         return ray_map(task, *item_lists, log_dir=self._log_dir)  # type: ignore
 
-    def submit(self, task: Task, *args: Any, **kwargs: Any) -> Future[Any]:
+    def submit(self, task: Task, *args: Any, **kwargs: Any) -> Future:
         """Inherited, see superclass."""
         remote_fn = ray.remote(task.fn).options(num_gpus=task.num_gpus, num_cpus=task.num_cpus)
         object_ids: ray._raylet.ObjectRef = remote_fn.remote(*args, **kwargs)

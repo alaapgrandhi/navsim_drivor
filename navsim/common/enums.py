@@ -1,6 +1,16 @@
 from enum import IntEnum
 
 
+class classproperty(property):
+    """
+    Descriptor to emulate a read-only @classmethod + @property.
+    Accesses the value on the class (e.g. BoundingBoxIndex.X) rather than instances.
+    """
+
+    def __get__(self, instance, owner=None):
+        return super().__get__(owner)
+
+
 class SceneFrameType(IntEnum):
     """Intenum for scene frame types."""
 
@@ -24,29 +34,24 @@ class StateSE2Index(IntEnum):
         ]
         return len(valid_attributes)
 
-    @classmethod
-    @property
+    @classproperty
     def X(cls):
         return cls._X
 
-    @classmethod
-    @property
+    @classproperty
     def Y(cls):
         return cls._Y
 
-    @classmethod
-    @property
+    @classproperty
     def HEADING(cls):
         return cls._HEADING
 
-    @classmethod
-    @property
+    @classproperty
     def POINT(cls):
         # assumes X, Y have subsequent indices
         return slice(cls._X, cls._Y + 1)
 
-    @classmethod
-    @property
+    @classproperty
     def STATE_SE2(cls):
         # assumes X, Y, HEADING have subsequent indices
         return slice(cls._X, cls._HEADING + 1)
@@ -72,55 +77,45 @@ class BoundingBoxIndex(IntEnum):
         ]
         return len(valid_attributes)
 
-    @classmethod
-    @property
+    @classproperty
     def X(cls):
         return cls._X
 
-    @classmethod
-    @property
+    @classproperty
     def Y(cls):
         return cls._Y
 
-    @classmethod
-    @property
+    @classproperty
     def Z(cls):
         return cls._Z
 
-    @classmethod
-    @property
+    @classproperty
     def LENGTH(cls):
         return cls._LENGTH
 
-    @classmethod
-    @property
+    @classproperty
     def WIDTH(cls):
         return cls._WIDTH
 
-    @classmethod
-    @property
+    @classproperty
     def HEIGHT(cls):
         return cls._HEIGHT
 
-    @classmethod
-    @property
+    @classproperty
     def HEADING(cls):
         return cls._HEADING
 
-    @classmethod
-    @property
+    @classproperty
     def POINT2D(cls):
         # assumes X, Y have subsequent indices
         return slice(cls._X, cls._Y + 1)
 
-    @classmethod
-    @property
+    @classproperty
     def POSITION(cls):
         # assumes X, Y, Z have subsequent indices
         return slice(cls._X, cls._Z + 1)
 
-    @classmethod
-    @property
+    @classproperty
     def DIMENSION(cls):
         # assumes LENGTH, WIDTH, HEIGHT have subsequent indices
         return slice(cls._LENGTH, cls._HEIGHT + 1)
@@ -145,44 +140,36 @@ class LidarIndex(IntEnum):
         ]
         return len(valid_attributes)
 
-    @classmethod
-    @property
+    @classproperty
     def X(cls):
         return cls._X
 
-    @classmethod
-    @property
+    @classproperty
     def Y(cls):
         return cls._Y
 
-    @classmethod
-    @property
+    @classproperty
     def Z(cls):
         return cls._Z
 
-    @classmethod
-    @property
+    @classproperty
     def INTENSITY(cls):
         return cls._INTENSITY
 
-    @classmethod
-    @property
+    @classproperty
     def RING(cls):
         return cls._RING
 
-    @classmethod
-    @property
+    @classproperty
     def ID(cls):
         return cls._ID
 
-    @classmethod
-    @property
+    @classproperty
     def POINT2D(cls):
         # assumes X, Y have subsequent indices
         return slice(cls._X, cls._Y + 1)
 
-    @classmethod
-    @property
+    @classproperty
     def POSITION(cls):
         # assumes X, Y, Z have subsequent indices
         return slice(cls._X, cls._Z + 1)

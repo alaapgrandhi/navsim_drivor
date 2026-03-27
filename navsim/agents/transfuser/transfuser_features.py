@@ -16,7 +16,7 @@ from torchvision import transforms
 
 from navsim.agents.transfuser.transfuser_config import TransfuserConfig
 from navsim.common.dataclasses import AgentInput, Annotations, Scene
-from navsim.common.enums import BoundingBoxIndex, LidarIndex
+from navsim.common.enums import BoundingBoxIndex, LidarIndex, classproperty
 from navsim.planning.scenario_builder.navsim_scenario_utils import tracked_object_types
 from navsim.planning.training.abstract_feature_target_builder import AbstractFeatureBuilder, AbstractTargetBuilder
 
@@ -363,7 +363,7 @@ class TransfuserTargetBuilder(AbstractTargetBuilder):
 
 
 class BoundingBox2DIndex(IntEnum):
-    """Intenum for bounding boxes in TransFuser."""
+    """Indices for 2D bounding boxes (x, y, heading, length, width) in TransFuser."""
 
     _X = 0
     _Y = 1
@@ -372,47 +372,44 @@ class BoundingBox2DIndex(IntEnum):
     _WIDTH = 4
 
     @classmethod
-    def size(cls):
+    def size(cls) -> int:
+        """Return the number of scalar components in the 2D box representation."""
         valid_attributes = [
             attribute
             for attribute in dir(cls)
-            if attribute.startswith("_") and not attribute.startswith("__") and not callable(getattr(cls, attribute))
+            if attribute.startswith("_")
+            and not attribute.startswith("__")
+            and not callable(getattr(cls, attribute))
         ]
         return len(valid_attributes)
 
-    @classmethod
-    @property
+    @classproperty
     def X(cls):
         return cls._X
 
-    @classmethod
-    @property
+    @classproperty
     def Y(cls):
         return cls._Y
 
-    @classmethod
-    @property
+    @classproperty
     def HEADING(cls):
         return cls._HEADING
 
-    @classmethod
-    @property
+    @classproperty
     def LENGTH(cls):
         return cls._LENGTH
 
-    @classmethod
-    @property
+    @classproperty
     def WIDTH(cls):
         return cls._WIDTH
 
-    @classmethod
-    @property
+    @classproperty
     def POINT(cls):
         # assumes X, Y have subsequent indices
         return slice(cls._X, cls._Y + 1)
 
-    @classmethod
-    @property
+    @classproperty
     def STATE_SE2(cls):
         # assumes X, Y, HEADING have subsequent indices
         return slice(cls._X, cls._HEADING + 1)
+
